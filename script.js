@@ -1,0 +1,12 @@
+const N="254795654104",d=document;
+addEventListener("load",()=>d.body.classList.add("in"));d.body.classList.add("in");
+d.querySelectorAll("a[href$='.html']").forEach(a=>a.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();d.body.classList.remove("in");setTimeout(()=>location.href=a.href,350)}));
+const mb=d.querySelector(".mb"),nv=d.querySelector("nav");mb.onclick=()=>{const o=nv.classList.toggle("open");mb.setAttribute("aria-expanded",o);mb.textContent=o?"Close":"Menu"};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add("on"),io.unobserve(e.target))),{threshold:.12});d.querySelectorAll(".rv").forEach(x=>io.observe(x));
+const s=[...d.querySelectorAll(".sl")];if(s.length>1){let i=0;setInterval(()=>{s[i].classList.remove("on");i=(i+1)%s.length;s[i].classList.add("on")},5500)}
+addEventListener("scroll",()=>{const h=d.querySelector(".hero");if(h&&scrollY<innerHeight)h.querySelectorAll(".sl,.bg img").forEach(x=>x.style.transform=`translateY(${scrollY*.15}px) scale(1.1)`)},{passive:true});
+const t=new Date().toISOString().slice(0,10);d.querySelectorAll("input[type=date]").forEach(x=>x.min=t);
+d.querySelectorAll("form[data-wa]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();const dt=f.querySelectorAll("input[type=date]");if(dt.length>1&&dt[1].value<=dt[0].value){dt[1].setCustomValidity("Departure must be after arrival");dt[1].reportValidity();return}dt[1]&&dt[1].setCustomValidity("");
+const l=[...new FormData(f)].filter(([,v])=>v).map(([k,v])=>k+": "+v).join("\n");open("https://wa.me/"+N+"?text="+encodeURIComponent(f.dataset.intro+"\n"+l+"\nPlease confirm availability and price."),"_blank")}));
+const lb=d.querySelector(".lb");if(lb){const li=lb.querySelector("img");d.querySelectorAll("[data-lb]").forEach(a=>a.onclick=e=>{e.preventDefault();li.src=a.href;li.alt=a.getAttribute("aria-label");lb.hidden=false;requestAnimationFrame(()=>lb.classList.add("on"))});const c=()=>{lb.classList.remove("on");setTimeout(()=>lb.hidden=true,400)};lb.onclick=c;addEventListener("keydown",e=>e.key=="Escape"&&c())}
+if(!localStorage.getItem("ck")){const b=d.createElement("div");b.className="ck";b.innerHTML='<p>We use minimal storage to remember your choices. See our <a href="legal.html#cookies">cookies policy</a>.</p><button class="b">Accept</button>';b.querySelector("button").onclick=()=>{localStorage.setItem("ck",1);b.remove()};d.body.append(b)}
